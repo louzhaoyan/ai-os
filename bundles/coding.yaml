@@ -5,12 +5,13 @@ description: 日常编码、提交信息、重构、影响面分析与交付前�
 skills:
   - git-commit
   # 以下技能随 third_party/pstack 拉取后生效（见 third_party/README.md）
-  - pstack-tdd
-  - pstack-blast-radius
-  - pstack-prove-it-works
-  - pstack-typescript-best-practices
+  - tdd
+  - blast-radius
+  - principle-prove-it-works
+  - typescript-best-practices
 integrations:
-  # 三选一，installer 只提示已选平台
+  - acp-axontag        # 可选：让云端 AI 通过 ACP 调度本机多个编码引擎
+  # 代码托管三选一
   - gitlab
   - github
   - gitee

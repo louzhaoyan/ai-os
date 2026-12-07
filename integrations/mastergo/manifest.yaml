@@ -1,0 +1,20 @@
+id: mastergo
+display_name: MasterGo
+capability: 读取设计稿、走查 UI 还原；优先走团队配置好的 MCP 服务
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: 只读设计资源
+credentials:
+  - env: MASTERGO_TOKEN
+    keychain: ai-os.mastergo-token
+    description: 访问令牌（直连 API 时）
+    secret: true
+    required: false
+  - env: MASTERGO_MCP_URL
+    keychain: ai-os.mastergo-mcp-url
+    description: MCP 服务地址（推荐）
+    secret: false
+    required: false
+check: check.sh

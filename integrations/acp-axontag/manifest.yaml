@@ -1,0 +1,17 @@
+id: acp-axontag
+display_name: 飞书 ACP 连接器（axontag）
+capability:
+  - 让云端的飞书 AI 员工在你的本机执行任务（读写代码、跑命令、操作模拟器）
+  - 在 ACP 之上调度多个本地编码引擎（Trae、豆包 CLI（桥接）、Codex、Claude 等，引擎各自维护登录态）
+auth_methods:
+  - browser_oauth     # axontag auth login，浏览器授权
+binaries:
+  - axontag
+service:
+  manager: launchd          # macOS 开机自启、异常退出自动拉起
+  process: "axontag run"
+  label_hint: io.axontag.cli
+check: check.sh
+notes:
+  - 链路分三层：本机连接器 axontag / ACP 长连接会话 / 本地编码引擎；故障现象相近但修法不同
+  - 连接器只负责通道，引擎未登录需到对应客户端重新登录，不要靠重启连接器解决

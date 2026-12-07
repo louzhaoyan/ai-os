@@ -1,0 +1,25 @@
+id: jira
+display_name: Jira
+capability: 查询/创建 Issue、流转状态、查发布版本
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: Browse 只读；创建/转态需对应项目写权限
+credentials:
+  - env: JIRA_URL
+    keychain: ai-os.jira-url
+    description: 站点地址，如 https://yourorg.atlassian.net
+    secret: false
+    required: true
+  - env: JIRA_EMAIL
+    keychain: ai-os.jira-email
+    description: 登录邮箱
+    secret: false
+    required: true
+  - env: JIRA_API_TOKEN
+    keychain: ai-os.jira-api-token
+    description: API Token
+    secret: true
+    required: true
+check: check.sh

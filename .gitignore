@@ -13,3 +13,6 @@ secrets/
 
 # Local install state
 .ai-os-installed.json
+
+# Third-party skills fetched by third_party/fetch-pstack.sh
+third_party/pstack/

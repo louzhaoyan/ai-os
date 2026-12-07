@@ -1,0 +1,20 @@
+id: apifox
+display_name: Apifox
+capability: 读取 OpenAPI 定义、运行接口用例/测试场景、接口联调
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: 按项目授权只读；CLI 运行用例不需要个人令牌
+credentials:
+  - env: APIFOX_ACCESS_TOKEN
+    keychain: ai-os.apifox-access-token
+    description: 访问令牌
+    secret: true
+    required: false
+  - env: APIFOX_PROJECT_ID
+    keychain: ai-os.apifox-project-id
+    description: 项目 ID
+    secret: false
+    required: false
+check: check.sh

@@ -1,0 +1,35 @@
+id: mysql-readonly
+display_name: MySQL（只读）
+capability: 只读查询数据、对账、复现问题；默认禁止任何写操作
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: 仅 SELECT；无 INSERT/UPDATE/DELETE/DDL（自检会验证）
+credentials:
+  - env: MYSQL_HOST
+    keychain: ai-os.mysql-readonly-host
+    description: 主机
+    secret: false
+    required: true
+  - env: MYSQL_PORT
+    keychain: ai-os.mysql-readonly-port
+    description: 端口
+    secret: false
+    required: false
+  - env: MYSQL_USER
+    keychain: ai-os.mysql-readonly-user
+    description: 只读用户
+    secret: false
+    required: true
+  - env: MYSQL_PWD
+    keychain: ai-os.mysql-readonly-pwd
+    description: 密码
+    secret: true
+    required: true
+  - env: MYSQL_DB
+    keychain: ai-os.mysql-readonly-db
+    description: 默认库
+    secret: false
+    required: false
+check: check.sh

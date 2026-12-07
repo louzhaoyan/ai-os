@@ -4,19 +4,30 @@
 
 > AI 员工是流水的兵，技能仓库是铁打的营盘。
 
-## 30 秒安装
+## 安装（5 步）
 
 ```bash
+# 1) 拉取仓库
 git clone <your-repo-url> ai-os && cd ai-os
-./install.sh                      # 交互式：自动探测本机 AI 员工，勾选场景包
-./scripts/doctor.sh               # 体检：CLI、密钥、MCP 哪些就绪
+
+# 2) 拉取第三方技能（MIT 的 pstack；coding/bug 场景包引用，建议执行）
+./third_party/fetch-pstack.sh
+
+# 3) 先体检，看本机有哪些 AI 员工目录、哪些工具已就绪
+./scripts/doctor.sh
+
+# 4) 安装：交互式勾选场景包，自动软链到探测到的 AI 员工技能目录
+./install.sh
+#   非交互：./install.sh --profile coding,bug
+#   全装：  ./install.sh --all
+#   只预览：./install.sh --dry-run
+
+# 5) 对你的 AI 员工说：读取 onboarding 技能完成初始化
+#    它会按已装场景包引导你配置所需接入，配好后用 check.sh 逐个验证
 ```
 
-非交互：
-
-```bash
-./install.sh --profile coding,bug --target ~/.agents/skills
-```
+完整安装说明（前置条件、参数、更新、卸载、Windows/Linux 说明）：
+[安装指南（中文）](docs/installation.zh-CN.md) · [Installation (English)](docs/installation.en.md)
 
 安装只做**软链**（不复制），仓库 `git pull` 后所有 AI 员工即时获得更新。
 
@@ -24,12 +35,14 @@ git clone <your-repo-url> ai-os && cd ai-os
 
 - [飞书 AI 员工初始化指南（中文）](docs/feishu-agent-onboarding.zh-CN.md)
 - [Feishu AI Agent Setup Guide (English)](docs/feishu-agent-onboarding.en.md)
+- [ACP 多引擎搭建（中文）](docs/acp-multi-agent-setup.zh-CN.md)
+- [ACP Multi-Engine Setup (English)](docs/acp-multi-agent-setup.en.md)
 
 ## 场景包（bundles）
 
 | 包 | 适用场景 | 需要接入的工具（按需配置，不装不问） |
 |---|---|---|
-| `coding` | 日常编码、提交、重构、自测 | GitHub / GitLab / Gitee 令牌（任选其一） |
+| `coding` | 日常编码、提交、重构、自测、ACP 多引擎编排 | 飞书 ACP 连接器 axontag（可选）+ GitHub / GitLab / Gitee 令牌（任选其一） |
 | `bug` | BUG 排查、日志分析、根因修复、回归 | 日志平台（腾讯云 CLS / 阿里 SLS / Sentry 任选）+ 工单系统（TAPD / Jira 任选） |
 | `api` | 接口调试、OpenAPI 探索、Webhook 接入 | Apifox / Postman 令牌或 OpenAPI 文档地址 |
 | `database` | SQL 评审、安全变更、数据核对 | 数据库连接串（默认强制只读账号） |
@@ -47,7 +60,7 @@ ai-os/
   onboarding/      AI 员工首次启动引导技能（自检 → 按需向用户索要密钥 → 验证）
   third_party/     第三方技能（如 MIT 的 pstack），保留上游 LICENSE
   adapters/        各 AI 员工的技能目录映射表
-  scripts/doctor   环境体检
+  scripts/doctor.sh  环境体检
   install.sh       安装器
 ```
 

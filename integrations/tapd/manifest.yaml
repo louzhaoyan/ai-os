@@ -1,0 +1,25 @@
+id: tapd
+display_name: TAPD
+capability: 查询/创建缺陷与需求、同步测试状态（OpenAPI）
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: 按公司开放平台授权，默认只读；写缺陷单独申请
+credentials:
+  - env: TAPD_API_USER
+    keychain: ai-os.tapd-api-user
+    description: API 账号
+    secret: true
+    required: true
+  - env: TAPD_API_TOKEN
+    keychain: ai-os.tapd-api-token
+    description: API 口令
+    secret: true
+    required: true
+  - env: TAPD_WORKSPACE_ID
+    keychain: ai-os.tapd-workspace-id
+    description: 公司/项目空间 ID
+    secret: false
+    required: false
+check: check.sh

@@ -1,0 +1,20 @@
+id: figma
+display_name: Figma
+capability: 读取设计稿节点、样式与标注，支撑走查与还原核对
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: File content: Read only
+credentials:
+  - env: FIGMA_TOKEN
+    keychain: ai-os.figma-token
+    description: Personal Access Token
+    secret: true
+    required: true
+  - env: FIGMA_FILE_KEY
+    keychain: ai-os.figma-file-key
+    description: 常用文件 Key
+    secret: false
+    required: false
+check: check.sh

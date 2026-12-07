@@ -14,5 +14,5 @@ if [ "$code" = "200" ]; then
 elif [ "$code" = "401" ]; then
   echo "GITLAB 令牌无效或过期（HTTP 401），请重新申请"; exit 2
 else
-  echo "GITLAB 检测失败（HTTP ${code}, ${host}）"; exit 3
+  echo "GITLAB 检测失败（HTTP ${code}, ${host}，网络或权限问题）"; exit 4
 fi

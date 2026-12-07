@@ -1,0 +1,25 @@
+id: sentry
+display_name: Sentry
+capability: 查询错误事件、堆栈、发布与告警状态
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: event:read、project:read、org:read
+credentials:
+  - env: SENTRY_AUTH_TOKEN
+    keychain: ai-os.sentry-auth-token
+    description: Auth Token
+    secret: true
+    required: true
+  - env: SENTRY_ORG
+    keychain: ai-os.sentry-org
+    description: 组织 slug
+    secret: false
+    required: true
+  - env: SENTRY_URL
+    keychain: ai-os.sentry-url
+    description: 自托管地址，SaaS 留空
+    secret: false
+    required: false
+check: check.sh

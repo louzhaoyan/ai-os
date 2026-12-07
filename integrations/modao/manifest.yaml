@@ -1,0 +1,7 @@
+id: modao
+display_name: 墨刀（原型）
+capability: 查看原型、把原型流程转成需求/用例
+auth_methods:
+  - share_link          # 网页分享链接，无个人 API、无凭证
+min_scope: 不适用
+check: check.sh

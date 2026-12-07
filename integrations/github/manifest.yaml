@@ -1,0 +1,15 @@
+id: github
+display_name: GitHub
+capability: 读写仓库、创建 PR、查 Actions 与 Release
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: Contents: Read/Write、Pull requests: Read/Write；只读分析用 Read-only
+credentials:
+  - env: GITHUB_TOKEN
+    keychain: ai-os.github-token
+    description: 访问令牌
+    secret: true
+    required: true
+check: check.sh

@@ -1,0 +1,25 @@
+id: aliyun-sls
+display_name: 阿里云日志服务 SLS
+capability: 按用户/时间窗检索日志，支撑线上问题排查
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: AliyunLogReadOnlyAccess（只读），禁止主账号 AK
+credentials:
+  - env: ALIBABA_CLOUD_ACCESS_KEY_ID
+    keychain: ai-os.aliyun-sls-access-key-id
+    description: AK ID
+    secret: true
+    required: true
+  - env: ALIBABA_CLOUD_ACCESS_KEY_SECRET
+    keychain: ai-os.aliyun-sls-access-key-secret
+    description: AK Secret
+    secret: true
+    required: true
+  - env: ALIBABA_CLOUD_REGION
+    keychain: ai-os.aliyun-sls-region
+    description: 地域，如 cn-hangzhou
+    secret: false
+    required: true
+check: check.sh

@@ -1,0 +1,15 @@
+id: postman
+display_name: Postman
+capability: 用 Newman 跑集合回归、读取 API 资源
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: 只读 Key 用于拉取集合；newman 跑本地集合不需要 Key
+credentials:
+  - env: POSTMAN_API_KEY
+    keychain: ai-os.postman-api-key
+    description: API Key
+    secret: true
+    required: true
+check: check.sh

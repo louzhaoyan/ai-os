@@ -46,8 +46,9 @@ for chk in "$ROOT"/integrations/*/check.sh; do
   out="$("$chk" 2>&1)"; code=$?
   case $code in
     0) state="✅ ${out}";;
-    2) state="⏳ 缺凭证（见 integrations/$name/SETUP.md）";;
-    3) state="⏭  ${out}（未安装/未选择，可忽略）";;
+    2) state="⏳ ${out}";;
+    3) state="⏭  ${out}（缺 CLI，未选择可忽略）";;
+    4) state="⚠️  ${out}（检测失败：网络或权限，勿当作未配置忽略）";;
     *) state="❓ ${out}";;
   esac
   line "$name" "$state"

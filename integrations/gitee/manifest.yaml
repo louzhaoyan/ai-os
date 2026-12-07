@@ -1,0 +1,15 @@
+id: gitee
+display_name: Gitee（码云）
+capability: 读写仓库、创建 Pull Request、查提交与流水线
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: projects、pull_requests 按需；只读用 projects 只读
+credentials:
+  - env: GITEE_TOKEN
+    keychain: ai-os.gitee-token
+    description: 私人令牌
+    secret: true
+    required: true
+check: check.sh
