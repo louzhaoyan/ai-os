@@ -1,8 +1,32 @@
 # ai-os
 
-一套**引擎中立**的 AI 员工能力包：把开发工作中常用的方法论技能（skills）、工具接入（integrations）和场景工作流（bundles）做成标准目录，任何 AI 员工——飞书 Tag、Codex、Claude Code、Gemini CLI、Trae、豆包——装上就能获得同一套能力。
+> **教一次，每个 AI 员工都会。**
+> Teach once — every AI employee on your machine runs it.
+
+[English](./README.en.md)
+
+## 这个项目解决什么问题
+
+今天用 AI 干活有个没人说破的代价：你每换一个 AI 助手——飞书 Tag、Codex、Claude Code、Gemini CLI、Trae、豆包——之前教给它的规矩、工作流、工具用法全部归零。能力被锁死在各家平台的私有配置里，**人被工具牵着走**。
+
+ai-os 把这件事翻过来：方法论、工作流、工具接入全部沉淀成一个**属于你自己的 Git 仓库**。任何 AI 员工 clone 一次、软链安装，就获得完全相同的能力；仓库一更新，所有 AI 员工同时上岗新技能。
 
 > AI 员工是流水的兵，技能仓库是铁打的营盘。
+
+## 为什么说它牛（每条都能在仓库里直接验证）
+
+1. **一次编写，处处运行。** 技能只写"做什么、怎么验收"，不绑定任何厂商；安装器自动适配飞书 Tag、Codex、Claude Code、Gemini CLI、Trae、豆包等不同的技能目录，换引擎不重写。
+2. **能力是你的资产，不是平台的赠品。** 新技能一律提 PR、评审合入，任何 AI 都不能私自给自己加技能。换团队、换工具、换公司，仓库跟人走。
+3. **安全是出厂设置，不是事后补丁。** 零密钥入库；17 个工具接入每个都带最小权限说明和只读自检脚本；AI 只在你用到某项能力时才要密钥，没装的场景绝不多问一句。
+4. **装好就上岗，不靠玄学。** 一条体检命令把命令行工具、凭证、连接状态分成"就绪 / 缺凭证 / 没装工具 / 网络权限问题"四类说人话；onboarding 逐项引导，自检不通过就不许假装可用。
+5. **多个 AI 能安全地一起干活。** 内置 ACP 多引擎接入方案和编排工作流：同一仓库同一时刻只有一个写者、任务书自包含、小步提交、结果必须拿运行证据自证。
+6. **覆盖研发全链路，按需选装。** coding、bug、api、database、design、prototype 六个场景包，外加 60 个 MIT 协议的上游工程方法技能，只装你要的。
+
+## 适合谁
+
+- 同时使用两个以上 AI 编程助手、不想重复调教的工程师；
+- 想把团队的工程规范沉淀成"AI 也必须遵守"的标准目录的技术负责人；
+- 要给团队/客户的 AI 员工快速复制一整套能力的人——一个仓库地址就够了。
 
 ## 安装（5 步）
 
@@ -33,10 +57,9 @@ git clone <your-repo-url> ai-os && cd ai-os
 
 ## 文档
 
-- [飞书 AI 员工初始化指南（中文）](docs/feishu-agent-onboarding.zh-CN.md)
-- [Feishu AI Agent Setup Guide (English)](docs/feishu-agent-onboarding.en.md)
-- [ACP 多引擎搭建（中文）](docs/acp-multi-agent-setup.zh-CN.md)
-- [ACP Multi-Engine Setup (English)](docs/acp-multi-agent-setup.en.md)
+- [安装指南（中文）](docs/installation.zh-CN.md) / [Installation (English)](docs/installation.en.md)
+- [飞书 AI 员工初始化指南（中文）](docs/feishu-agent-onboarding.zh-CN.md) / [English](docs/feishu-agent-onboarding.en.md)
+- [ACP 多引擎搭建（中文）](docs/acp-multi-agent-setup.zh-CN.md) / [English](docs/acp-multi-agent-setup.en.md)
 
 ## 场景包（bundles）
 
@@ -54,14 +77,14 @@ git clone <your-repo-url> ai-os && cd ai-os
 ```
 ai-os/
   skills/          原创通用技能（每个一个文件夹：SKILL.md + 可选 scripts/references）
-  playbooks/       多步工作流剧本（带 frontmatter 的 Markdown，如真机测试流），整体软链到各 AI 员工
+  playbooks/       多步工作流剧本（带 frontmatter 的 Markdown，如真机测试流、多 AI 编排）
   bundles/         场景包清单（YAML：引用哪些 skills + integrations）
-  integrations/    外部工具接入包：申请教程、最小权限、检测脚本、给用户的引导话术
-  onboarding/      AI 员工首次启动引导技能（自检 → 按需向用户索要密钥 → 验证）
-  third_party/     第三方技能（如 MIT 的 pstack），保留上游 LICENSE
+  integrations/    17 个外部工具接入包：申请教程、最小权限、只读自检、引导话术
+  onboarding/      AI 员工首次启动引导（自检 → 按需索要密钥 → 验证）
+  third_party/     第三方技能（MIT 的 pstack，脚本拉取，保留 LICENSE）
   adapters/        各 AI 员工的技能目录映射表
   scripts/doctor.sh  环境体检
-  install.sh       安装器
+  install.sh       安装器（软链分发，支持选装/预览/卸载）
 ```
 
 ## 设计铁律
@@ -70,6 +93,7 @@ ai-os/
 2. **轻装**：AI 默认只读技能的 name + description，正文按需加载；单个技能超过 300 行先考虑拆分。
 3. **零密钥入库**：所有凭证只存系统钥匙串、环境变量或 MCP 配置；仓库永不接收明文令牌。
 4. **最小权限**：每个集成只申请完成工作所必需的权限范围，并写明轮换方式。
+5. **说真话**：自检失败就是失败，不把"没配"说成"可用"，也不把"网络挂了"说成"没配置"。
 
 ## 新增技能
 
