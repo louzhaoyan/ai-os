@@ -1,0 +1,9 @@
+# 场景包：原型工具
+name: prototype
+display_name: 原型转需求
+description: 原型/PRD 解析、需求澄清、测试用例与验收标准生成
+skills: []
+integrations:
+  - modao
+  - axure
+  - figma

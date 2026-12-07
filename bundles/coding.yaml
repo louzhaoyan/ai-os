@@ -1,0 +1,16 @@
+# 场景包：编程开发
+name: coding
+display_name: 编程开发
+description: 日常编码、提交信息、重构、影响面分析与交付前自测
+skills:
+  - git-commit
+  # 以下技能随 third_party/pstack 拉取后生效（见 third_party/README.md）
+  - pstack-tdd
+  - pstack-blast-radius
+  - pstack-prove-it-works
+  - pstack-typescript-best-practices
+integrations:
+  # 三选一，installer 只提示已选平台
+  - gitlab
+  - github
+  - gitee

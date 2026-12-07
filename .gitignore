@@ -1,0 +1,15 @@
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+secrets/
+*.token
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local install state
+.ai-os-installed.json

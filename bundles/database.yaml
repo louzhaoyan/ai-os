@@ -1,0 +1,8 @@
+# 场景包：数据库维护
+name: database
+display_name: 数据库维护
+description: SQL 评审、变更安全、只读核对与数据修复把关（默认只读，写操作必须人工确认）
+skills: []
+integrations:
+  - mysql-readonly
+  - postgres-readonly

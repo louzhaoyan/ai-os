@@ -1,0 +1,14 @@
+id: gitlab
+display_name: GitLab（自建 / GitLab.com）
+capability: 读写仓库、创建与合并 MR、查询流水线
+auth_methods:
+  - oauth_app        # 首选：实例支持 OAuth 应用时走 OAuth
+  - cli_login       # glab auth login
+  - personal_token  # 兜底：Personal Access Token
+min_scope: read_api, read_repository
+write_scope: api, write_repository   # 仅当需要自动开 MR 时申请
+env:
+  token: GITLAB_TOKEN
+  base_url: GITLAB_BASE_URL           # 自建实例，如 https://gitlab.example.com
+keychain_service: ai-os.gitlab-token
+check: check.sh

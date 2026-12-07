@@ -1,0 +1,8 @@
+# 场景包：API 接口工具
+name: api
+display_name: API 接口
+description: 接口调试、OpenAPI 探索、契约校验、Webhook 接入与联调
+skills: []
+integrations:
+  - apifox
+  - postman

@@ -1,0 +1,16 @@
+# 场景包：BUG 维护
+name: bug
+display_name: BUG 维护
+description: 线上问题排查、日志分析、根因修复、回归验证与工单流转
+skills:
+  - pstack-principle-fix-root-causes
+  - pstack-interrogate
+  - pstack-principle-attack-the-premise
+integrations:
+  # 日志平台（任选其一）
+  - tencent-cls
+  - aliyun-sls
+  - sentry
+  # 工单系统（任选其一）
+  - tapd
+  - jira

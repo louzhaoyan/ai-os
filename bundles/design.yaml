@@ -1,0 +1,8 @@
+# 场景包：设计图工具
+name: design
+display_name: 设计图走查
+description: 读取设计稿、标注核对、UI 还原度走查
+skills: []
+integrations:
+  - figma
+  - mastergo

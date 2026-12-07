@@ -1,0 +1,13 @@
+id: tencent-cls
+display_name: 腾讯云 CLS 日志服务
+capability: 按用户/时间窗检索业务日志，支撑线上问题排查
+auth_methods:
+  - cli_login        # tccli configure（推荐）
+  - env_credentials  # TENCENTCLOUD_SECRETID / TENCENTCLOUD_SECRETKEY
+min_policy: QcloudCLSReadOnlyAccess
+env:
+  secret_id: TENCENTCLOUD_SECRET_ID
+  secret_key: TENCENTCLOUD_SECRET_KEY
+  region: TENCENTCLOUD_REGION
+keychain_service: ai-os.tencent-cls
+check: check.sh
