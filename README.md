@@ -17,10 +17,10 @@ ai-os 把这件事翻过来：方法论、工作流、工具接入全部沉淀�
 
 1. **一次编写，处处运行。** 技能只写"做什么、怎么验收"，不绑定任何厂商；安装器自动适配飞书 Tag、Codex、Claude Code、Gemini CLI、Trae、豆包等不同的技能目录，换引擎不重写。
 2. **能力是你的资产，不是平台的赠品。** 新技能一律提 PR、评审合入，任何 AI 都不能私自给自己加技能。换团队、换工具、换公司，仓库跟人走。
-3. **安全是出厂设置，不是事后补丁。** 零密钥入库；17 个工具接入每个都带最小权限说明和只读自检脚本；AI 只在你用到某项能力时才要密钥，没装的场景绝不多问一句。
+3. **安全是出厂设置，不是事后补丁。** 零密钥入库；20 个工具接入每个都带最小权限说明和只读自检脚本；AI 只在你用到某项能力时才要密钥，没装的场景绝不多问一句。
 4. **装好就上岗，不靠玄学。** 一条体检命令把命令行工具、凭证、连接状态分成"就绪 / 缺凭证 / 没装工具 / 网络权限问题"四类说人话；onboarding 逐项引导，自检不通过就不许假装可用。
 5. **多个 AI 能安全地一起干活。** 内置 ACP 多引擎接入方案和编排工作流：同一仓库同一时刻只有一个写者、任务书自包含、小步提交、结果必须拿运行证据自证。
-6. **覆盖研发全链路，按需选装。** coding、bug、api、database、design、prototype 六个场景包，外加 60 个 MIT 协议的上游工程方法技能，只装你要的。
+6. **覆盖研发全链路，按需选装。** coding、bug、api、database、design、prototype、storage 七个场景包，外加 60 个 MIT 协议的上游工程方法技能，只装你要的。
 
 ## 适合谁
 
@@ -61,7 +61,7 @@ git clone <your-repo-url> ai-os && cd ai-os
 - [飞书 AI 员工初始化指南（中文）](docs/feishu-agent-onboarding.zh-CN.md) / [English](docs/feishu-agent-onboarding.en.md)
 - [ACP 多引擎搭建（中文）](docs/acp-multi-agent-setup.zh-CN.md) / [English](docs/acp-multi-agent-setup.en.md)
 - [从零搭建 ACP 多 AI 环境（给同事，全命令实测）](playbooks/acp-multi-ai-setup-for-others.md)
-- 接入包逐个配置与自检：见 [integrations/README.md](integrations/README.md)（17 个工具，每个含 `manifest.yaml` / `SETUP.md` / `check.sh`）
+- 接入包逐个配置与自检：见 [integrations/README.md](integrations/README.md)（20 个工具，每个含 `manifest.yaml` / `SETUP.md` / `check.sh`）
 
 ## 场景包（bundles）
 
@@ -73,6 +73,7 @@ git clone <your-repo-url> ai-os && cd ai-os
 | `database` | SQL 评审、安全变更、数据核对 | 数据库连接串（默认强制只读账号） |
 | `design` | 设计稿走查、UI 还原度核对 | Figma 令牌或 MasterGo MCP |
 | `prototype` | 原型转需求、转测试用例 | 墨刀 / Axure / Figma 访问权限 |
+| `storage` | 查看各云平台的存储桶与桶内对象 | 亚马逊云 S3 / 阿里云 OSS / 腾讯云 COS（任选，默认只读） |
 
 ## 目录结构
 
@@ -81,7 +82,7 @@ ai-os/
   skills/          原创通用技能（每个一个文件夹：SKILL.md + 可选 scripts/references）
   playbooks/       多步工作流剧本（带 frontmatter 的 Markdown，如真机测试流、多 AI 编排）
   bundles/         场景包清单（YAML：引用哪些 skills + integrations）
-  integrations/    17 个外部工具接入包：申请教程、最小权限、只读自检、引导话术
+  integrations/    20 个外部工具接入包：申请教程、最小权限、只读自检、引导话术
   onboarding/      AI 员工首次启动引导（自检 → 按需索要密钥 → 验证）
   third_party/     第三方技能（MIT 的 pstack，脚本拉取，保留 LICENSE）
   adapters/        各 AI 员工的技能目录映射表

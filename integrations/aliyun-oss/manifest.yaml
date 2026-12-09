@@ -1,0 +1,25 @@
+id: aliyun-oss
+display_name: 阿里云 OSS 对象存储
+capability: 列出存储桶并只读查看桶内对象，支撑文件核对与对象读取
+auth_methods:
+  - cli_login
+  - keychain
+  - token_env
+min_scope: AliyunOSSReadOnlyAccess（只读），禁止主账号 AK
+credentials:
+  - env: ALIBABA_CLOUD_ACCESS_KEY_ID
+    keychain: ai-os.aliyun-oss-access-key-id
+    description: AK ID
+    secret: true
+    required: true
+  - env: ALIBABA_CLOUD_ACCESS_KEY_SECRET
+    keychain: ai-os.aliyun-oss-access-key-secret
+    description: AK Secret
+    secret: true
+    required: true
+  - env: ALIBABA_CLOUD_REGION
+    keychain: ai-os.aliyun-oss-region
+    description: 地域，如 cn-hangzhou
+    secret: false
+    required: false
+check: check.sh

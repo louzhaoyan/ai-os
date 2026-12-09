@@ -11,7 +11,7 @@
 Most AI assistants stop at "ask a question, get an answer". With ai-os, your Feishu AI agent gets a full set of **reusable workflows**:
 
 - **Skills are not prompts — they are executable SOPs.** Every skill ships with explicit steps, acceptance criteria, and bundled scripts, so the agent follows a process instead of improvising.
-- **Six scenario packs, installed on demand**: coding, bug maintenance, APIs, databases, design, and prototyping. Install only what you use; nothing bloats the agent's context.
+- **Seven scenario packs, installed on demand**: coding, bug maintenance, APIs, databases, design, prototyping, and object storage. Install only what you use; nothing bloats the agent's context.
 - **It asks for credentials on first run.** The agent tells you exactly where to request credentials, which minimum scopes to select, how to store them safely, and verifies the connection immediately. Configure once, use forever.
 - **One skill set for every AI agent.** Skills are decoupled from any specific model or vendor. The Feishu agent today, and Codex / Claude / Gemini on the command line tomorrow, read the same repository — one update upgrades everyone.
 - **Secure by default.** Zero secrets in the repository, read-only scopes by default, credentials live only in your system keychain or official OAuth flows — never in chats or code.

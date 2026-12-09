@@ -8,7 +8,7 @@
 | `SETUP.md` | 申请入口、最小权限、AI 引导话术、落盘命令 |
 | `check.sh` | 只读自检：0=就绪，2=缺凭证/失效/违反只读，3=缺 CLI（可忽略），4=网络/权限失败（不可忽略）；禁止写操作 |
 
-## 接入总表（17 个）
+## 接入总表（20 个）
 
 **多 AI / 调度**
 | 接入 | 用途 | 凭证方式 |
@@ -30,6 +30,13 @@
 | `sentry` | 错误事件与堆栈 | Auth Token |
 | `tapd` | 缺陷/需求 OpenAPI | API 账号 + 口令（Basic） |
 | `jira` | Issue/状态 | 邮箱 + API Token |
+
+**对象存储（storage 包，默认只读）**
+| 接入 | 用途 | 凭证方式 |
+|---|---|---|
+| `aws-s3` | 亚马逊云 S3 存储桶只读列举与读取 | aws configure / 钥匙串 / 环境变量 |
+| `aliyun-oss` | 阿里云 OSS 存储桶只读列举与读取 | aliyun configure / 钥匙串 / 环境变量 |
+| `tencent-cos` | 腾讯云 COS 存储桶只读列举与读取 | coscli config init |
 
 **接口（api 包）**
 | 接入 | 用途 | 凭证方式 |

@@ -1,0 +1,16 @@
+id: tencent-cos
+display_name: 腾讯云 COS 对象存储
+capability: 列出存储桶并只读查看桶内对象，支撑文件核对与对象读取
+auth_methods:
+  - cli_login        # coscli config init（推荐，凭证由 COSCLI 管理）
+min_policy: QcloudCOSReadOnlyAccess（只读）。严禁直接使用主账号密钥
+credentials:
+  - env: TENCENTCLOUD_SECRET_ID
+    description: SecretId，由 coscli config init 写入本机 ~/.cos.yaml
+    secret: true
+    required: true
+  - env: TENCENTCLOUD_SECRET_KEY
+    description: SecretKey，由 coscli config init 写入本机 ~/.cos.yaml
+    secret: true
+    required: true
+check: check.sh

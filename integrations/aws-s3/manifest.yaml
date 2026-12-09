@@ -1,0 +1,25 @@
+id: aws-s3
+display_name: 亚马逊云 S3 对象存储
+capability: 列出存储桶并只读查看桶内对象，支撑文件核对与对象读取
+auth_methods:
+  - cli_login        # aws configure（推荐，凭证由 AWS CLI 管理）
+  - keychain
+  - token_env
+min_scope: AmazonS3ReadOnlyAccess（只读）。禁止使用根账号访问密钥
+credentials:
+  - env: AWS_ACCESS_KEY_ID
+    keychain: ai-os.aws-s3-access-key-id
+    description: Access Key ID
+    secret: true
+    required: true
+  - env: AWS_SECRET_ACCESS_KEY
+    keychain: ai-os.aws-s3-secret-access-key
+    description: Secret Access Key
+    secret: true
+    required: true
+  - env: AWS_DEFAULT_REGION
+    keychain: ai-os.aws-s3-region
+    description: 地域，如 ap-southeast-1
+    secret: false
+    required: false
+check: check.sh

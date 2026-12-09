@@ -17,10 +17,10 @@ ai-os turns this upside down: methods, workflows and tool integrations live in a
 
 1. **Write once, run on every AI employee.** Skills describe only what to do and how acceptance is verified — no vendor lock-in. The installer adapts to the skill directories used by Feishu Tag, Codex, Claude Code, Gemini CLI, Trae, Doubao and more. Switch engines without rewriting anything.
 2. **Your capabilities are your asset, not a platform perk.** New skills land through reviewed PRs; no AI is allowed to grant itself a new skill. Change teams, tools, or jobs — the repo moves with you.
-3. **Security is the default, not an afterthought.** Zero secrets in the repo. Each of the 17 tool integrations ships with a minimum-scope guide and a read-only self-check. An AI asks for a credential only when you actually use that capability — never for scenarios you didn't install.
+3. **Security is the default, not an afterthought.** Zero secrets in the repo. Each of the 20 tool integrations ships with a minimum-scope guide and a read-only self-check. An AI asks for a credential only when you actually use that capability — never for scenarios you didn't install.
 4. **Works out of the box, no magic required.** One doctor command reports tools, credentials and connectivity in plain language (ready / missing credential / CLI missing / network-or-permission failure). Onboarding walks through each step, and an AI that fails the check is not allowed to pretend the tool works.
 5. **Multiple AIs can work together safely.** Built-in ACP multi-engine setup plus an orchestration playbook: a single writer per repo at any time, self-contained task briefs, small commits, and results proven by running evidence.
-6. **Full development workflow, installed à la carte.** Six bundles — coding, bug, api, database, design, prototype — plus 60 MIT-licensed upstream engineering-method skills. Install only what you need.
+6. **Full development workflow, installed à la carte.** Seven bundles — coding, bug, api, database, design, prototype, storage — plus 60 MIT-licensed upstream engineering-method skills. Install only what you need.
 
 ## Who it's for
 
@@ -61,7 +61,7 @@ Installation only creates **symlinks** — after `git pull`, every AI employee r
 - [Feishu AI Agent Setup Guide (English)](docs/feishu-agent-onboarding.en.md) / [中文](docs/feishu-agent-onboarding.zh-CN.md)
 - [ACP Multi-Engine Setup (English)](docs/acp-multi-agent-setup.en.md) / [中文](docs/acp-multi-agent-setup.zh-CN.md)
 - [ACP multi-AI setup from scratch, every command verified on a real Mac (Chinese only)](playbooks/acp-multi-ai-setup-for-others.md)
-- Per-integration setup + self-check: [integrations/README.md](integrations/README.md) (17 tools, each with `manifest.yaml` / `SETUP.md` / `check.sh`)
+- Per-integration setup + self-check: [integrations/README.md](integrations/README.md) (20 tools, each with `manifest.yaml` / `SETUP.md` / `check.sh`)
 
 ## Bundles
 
@@ -73,6 +73,7 @@ Installation only creates **symlinks** — after `git pull`, every AI employee r
 | `database` | SQL review, safe changes, data reconciliation | Connection via a forced read-only account |
 | `design` | Design walkthroughs, UI fidelity checks | Figma token or MasterGo MCP |
 | `prototype` | Turn prototypes into requirements / test cases | Modao / Axure / Figma access |
+| `storage` | List buckets and read objects on each cloud | AWS S3 / Aliyun OSS / Tencent COS (pick one, read-only) |
 
 ## Layout
 
@@ -81,7 +82,7 @@ ai-os/
   skills/          Original generic skills (SKILL.md + optional scripts/references)
   playbooks/       Multi-step workflow plays (device testing flow, multi-AI orchestration)
   bundles/         Scenario manifests (which skills + integrations)
-  integrations/    17 tool integration packs: request guide, minimum scope, read-only checks
+  integrations/    20 tool integration packs: request guide, minimum scope, read-only checks
   onboarding/      First-run guide for an AI employee (doctor → ask → verify)
   third_party/     Third-party skills (MIT pstack, fetched by script, LICENSE retained)
   adapters/        Skill-directory mapping for each AI employee

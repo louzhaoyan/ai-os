@@ -41,13 +41,13 @@ cd ai-os
 
 ```bash
 ./install.sh --profile coding,bug        # 指定场景包
-./install.sh --all                       # 六个场景包全装
+./install.sh --all                       # 七个场景包全装
 ./install.sh --target ~/.codex/skills    # 只装到指定目录（可多次传 --target）
 ./install.sh --create                    # 目标目录不存在时自动创建
 ./install.sh --dry-run                   # 只打印将执行的动作，不改任何东西
 ```
 
-场景包：`coding`（编程）、`bug`（缺陷维护）、`api`（接口）、`database`（数据库）、`design`（设计图）、`prototype`（原型）。
+场景包：`coding`（编程）、`bug`（缺陷维护）、`api`（接口）、`database`（数据库）、`design`（设计图）、`prototype`（原型）、`storage`（对象存储）。
 
 ## 3. 首次初始化
 

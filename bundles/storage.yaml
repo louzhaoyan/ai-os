@@ -1,0 +1,10 @@
+# 场景包：对象存储
+name: storage
+display_name: 对象存储
+description: 查看各云平台的存储桶与桶内对象（默认只读）
+skills: []
+integrations:
+  # 云平台对象存储（按所用平台选择）
+  - aws-s3
+  - aliyun-oss
+  - tencent-cos

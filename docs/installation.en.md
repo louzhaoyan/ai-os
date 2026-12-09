@@ -41,13 +41,13 @@ Non-interactive and common flags:
 
 ```bash
 ./install.sh --profile coding,bug        # choose bundles
-./install.sh --all                       # install all six bundles
+./install.sh --all                       # install all seven bundles
 ./install.sh --target ~/.codex/skills    # install only into a directory (repeatable)
 ./install.sh --create                    # create the target directory if missing
 ./install.sh --dry-run                   # print actions without changing anything
 ```
 
-Bundles: `coding`, `bug`, `api`, `database`, `design`, `prototype`.
+Bundles: `coding`, `bug`, `api`, `database`, `design`, `prototype`, `storage`.
 
 ## 3. First-time initialization
 
