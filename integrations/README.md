@@ -58,3 +58,4 @@
 - 检测脚本可被 `scripts/doctor.sh` 批量调用，也可独立执行；
 - 每个凭证的钥匙串服务名在 manifest、SETUP、check.sh 三处必须完全一致（命名 ai-os.&lt;集成&gt;-&lt;凭证&gt;）；
 - 平台无个人 API（墨刀、Axure）时如实写"通过分享链接/浏览器接入"，不伪造检测接口。
+- 从零搭建「连接器 + 多引擎」的完整步骤（含实测命令与引擎速查）见 [../playbooks/acp-multi-ai-setup-for-others.md](../playbooks/acp-multi-ai-setup-for-others.md)。

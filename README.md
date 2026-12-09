@@ -60,6 +60,8 @@ git clone <your-repo-url> ai-os && cd ai-os
 - [安装指南（中文）](docs/installation.zh-CN.md) / [Installation (English)](docs/installation.en.md)
 - [飞书 AI 员工初始化指南（中文）](docs/feishu-agent-onboarding.zh-CN.md) / [English](docs/feishu-agent-onboarding.en.md)
 - [ACP 多引擎搭建（中文）](docs/acp-multi-agent-setup.zh-CN.md) / [English](docs/acp-multi-agent-setup.en.md)
+- [从零搭建 ACP 多 AI 环境（给同事，全命令实测）](playbooks/acp-multi-ai-setup-for-others.md)
+- 接入包逐个配置与自检：见 [integrations/README.md](integrations/README.md)（17 个工具，每个含 `manifest.yaml` / `SETUP.md` / `check.sh`）
 
 ## 场景包（bundles）
 

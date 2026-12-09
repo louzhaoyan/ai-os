@@ -60,6 +60,8 @@ Installation only creates **symlinks** — after `git pull`, every AI employee r
 - [Installation (English)](docs/installation.en.md) / [安装指南（中文）](docs/installation.zh-CN.md)
 - [Feishu AI Agent Setup Guide (English)](docs/feishu-agent-onboarding.en.md) / [中文](docs/feishu-agent-onboarding.zh-CN.md)
 - [ACP Multi-Engine Setup (English)](docs/acp-multi-agent-setup.en.md) / [中文](docs/acp-multi-agent-setup.zh-CN.md)
+- [ACP multi-AI setup from scratch, every command verified on a real Mac (Chinese only)](playbooks/acp-multi-ai-setup-for-others.md)
+- Per-integration setup + self-check: [integrations/README.md](integrations/README.md) (17 tools, each with `manifest.yaml` / `SETUP.md` / `check.sh`)
 
 ## Bundles
 
