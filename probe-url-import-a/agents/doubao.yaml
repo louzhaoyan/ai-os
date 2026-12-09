@@ -1,4 +1,0 @@
-interface:
-  display_name: "URL导入探针A"
-  short_description: "临时验证技能，无实际用途"
-  default_prompt: "使用 $probe-url-import-a 帮我完成……"
